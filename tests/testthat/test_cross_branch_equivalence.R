@@ -158,10 +158,13 @@ test_that("Variance ratio test matches master", {
   data(ToyData)
   vrt <- variance_ratio_test(ToyData$Y, ToyData$Z)
 
-  # Compare all numeric fields
-  expect_equal(vrt$p.value, master$vrt$p.value, tolerance = 1e-10)
-  expect_equal(vrt$F, master$vrt$F, tolerance = 1e-10)
+  # Compare the numeric fields that the p-value fix leaves unchanged
   expect_equal(vrt$ratio, master$vrt$ratio, tolerance = 1e-10)
+  expect_equal(vrt$log.ratio, master$vrt$log.ratio, tolerance = 1e-10)
+  expect_equal(vrt$asy.se, master$vrt$asy.se, tolerance = 1e-10)
+  expect_equal(vrt$z, master$vrt$z, tolerance = 1e-10)
+  # the p-value is now two-sided, twice the one-tail value stored in master
+  expect_equal(vrt$pvalue, 2 * master$vrt$pvalue, tolerance = 1e-10)
 })
 
 test_that("Basic detect_idiosyncratic matches master", {

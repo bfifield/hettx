@@ -152,6 +152,10 @@ SE <- function( object, ... ) {
 #' Given vector of observed outcomes and treatment vector, test to see if there is evidence
 #' the variances are different (taking kurtosis into account).
 #'
+#' The test compares the log of the ratio of the two sample variances with its
+#' asymptotic standard error, which allows for the kurtosis of each group. The
+#' p-value is two-sided.
+#'
 #' @param Yobs  Outcome
 #' @param Z  Treatment assignment vector
 #' @param data  Dataframe with variables listed in formula and control.formula
@@ -178,7 +182,8 @@ variance_ratio_test <- function(Yobs, Z, data= NULL)
 
   asy.se   <- sqrt(  (kurtosis(Y1) - 1)/N1 + (kurtosis(Y0) - 1)/N0   )
 
-  pvalue   <- as.numeric((1 - pnorm(abs(log.varR), 0, asy.se)))
+  # two-sided: the variances can differ in either direction
+  pvalue   <- as.numeric(2 * pnorm(-abs(log.varR) / asy.se))
 
   res <- data.frame( pvalue = pvalue, var1 = var( Y1 ), var0 = var( Y0 ))
   res$ratio <- res$var1 / res$var0
