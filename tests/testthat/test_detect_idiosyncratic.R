@@ -66,6 +66,31 @@ test_that( "Variance ratio test works", {
   expect_true( vrt$pvalue <= 0.05 )
 })
 
+test_that( "Variance ratio test p-value is two-sided", {
+  data( ToyData )
+  vrt <- variance_ratio_test( Y, Z, data=ToyData )
+  expect_equal( vrt$pvalue, 2 * pnorm( -abs( vrt$z ) ) )
+
+  # same p-value when the groups swap roles
+  vrt.swap <- variance_ratio_test( ToyData$Y, 1 - ToyData$Z )
+  expect_equal( vrt.swap$z, -vrt$z )
+  expect_equal( vrt.swap$pvalue, vrt$pvalue )
+
+  # a p-value of 1 when the two variances are equal
+  y <- c( -1, 1, -2, 2, -1, 1, -2, 2 )
+  expect_equal( variance_ratio_test( y, rep( 0:1, each = 4 ) )$pvalue, 1 )
+})
+
+test_that( "Treatment in control.formula is caught", {
+  data( ToyData )
+  expect_error( estimate_systematic( Y ~ Z, data = ToyData, interaction.formula = ~ x1,
+                                     control.formula = ~ Z ),
+                "control formula" )
+  expect_error( detect_idiosyncratic( Y ~ Z, data = ToyData, interaction.formula = ~ x1,
+                                      control.formula = ~ Z, B = 5, verbose = FALSE ),
+                "control formula" )
+})
+
 
 test_that( "get_p_value works", {
   data( ToyData )

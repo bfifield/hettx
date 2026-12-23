@@ -17,6 +17,11 @@ variance_ratio_test(Yobs, Z, data = NULL)
 Given vector of observed outcomes and treatment vector, test to see if there is evidence
 the variances are different (taking kurtosis into account).
 }
+\details{
+The test compares the log of the ratio of the two sample variances with its
+asymptotic standard error, which allows for the kurtosis of each group. The
+p-value is two-sided.
+}
 \examples{
 df <- make_randomized_dat( 1000, gamma.vec=c(1,1,1,2), beta.vec=c(-1,-1,1,0) )
 variance_ratio_test(df$Yobs, df$Z)

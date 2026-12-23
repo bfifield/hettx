@@ -114,7 +114,7 @@ detect_idiosyncratic <- function(formula, data,
         if(any(!(control.vars %in% colnames(data)))){
             stop("Some variables in control.formula are not present in your data.")
         }
-        if(any(main.vars %in% interaction.vars)){
+        if(any(main.vars %in% control.vars)){
             stop("Either your outcome variable or your treatment variable is present in your control formula.")
         }
         if(!is.null(interaction.formula)){
